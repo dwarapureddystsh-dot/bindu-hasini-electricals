@@ -1,0 +1,13 @@
+
+{
+  "id": "./",
+  "name": "BINDU HASINI ELECTRICALS",
+  "short_name": "BHE",
+  "description": "Business management app for BINDU HASINI ELECTRICALS. Manage customers, suppliers, invoices, quotations, inventory, payments and service jobs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#17365D",
+  "background_color": "#FFFFFF"
+}
