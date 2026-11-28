@@ -9,5 +9,13 @@
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#17365D",
-  "background_color": "#FFFFFF"
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "./bhe_logo.png",
+      "sizes": "596x472",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
