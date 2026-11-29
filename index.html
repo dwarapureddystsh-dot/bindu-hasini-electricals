@@ -1896,7 +1896,11 @@ if (
   historySession.session &&
   !$('dashboard').classList.contains('hidden')
 ) {
-  await loadStockHistory();
+  try {
+    await loadStockHistory();
+  } catch (error) {
+    console.error('Stock history initialization failed:', error);
+  }
 }
 
 
