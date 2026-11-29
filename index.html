@@ -3157,10 +3157,7 @@ doc.text(
   { align: 'center' }
 );
 });
-actionTd.appendChild(whatsappButton);
-actionTd.appendChild(paymentButton);
-actionTd.appendChild(historyButton);
-actionTd.appendChild(deleteButton);
+
     const historyButton = document.createElement('button');
 historyButton.type = 'button';
 historyButton.textContent = 'Payment History';
@@ -3220,6 +3217,9 @@ deleteButton.addEventListener('click', async () => {
   await loadInvoiceInventory();
 });
     actionTd.appendChild(historyButton);
+    actionTd.appendChild(whatsappButton);
+actionTd.appendChild(paymentButton);
+actionTd.appendChild(deleteButton);
   tr.appendChild(actionTd);
   tbody.appendChild(tr);
 });
