@@ -3184,7 +3184,35 @@ historyButton.addEventListener('click', async () => {
 
   alert(historyText);
 });
-    
+    const deleteButton = document.createElement('button');
+deleteButton.type = 'button';
+deleteButton.textContent = 'Delete';
+deleteButton.className = 'danger';
+
+deleteButton.addEventListener('click', async () => {
+  const confirmed = confirm(
+    'Delete invoice ' + invoice.document_number +
+    '?\n\nStock will be restored. Invoices with payment history cannot be deleted.'
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await supabase.rpc(
+    'delete_sales_invoice',
+    {
+      p_document_id: invoice.id
+    }
+  );
+
+  if (error) {
+    alert('Invoice delete failed: ' + error.message);
+    return;
+  }
+
+  alert('Invoice deleted and stock restored successfully!');
+  await loadInvoiceHistory();
+  await loadInvoiceInventory();
+});
     actionTd.appendChild(historyButton);
   tr.appendChild(actionTd);
   tbody.appendChild(tr);
