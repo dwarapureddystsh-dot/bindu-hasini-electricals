@@ -4656,14 +4656,7 @@ console.log('BHE NAVIGATION INITIALIZED:', !!businessModuleNavigation);
 ];
   async function showBusinessModule(moduleId) {
 
-  alert(
-    'Selected Module: ' + moduleId +
-    '\nCustomers display: ' +
-    document.getElementById('customersModule').style.display +
-    '\nDashboard display: ' +
-    document.getElementById('dashboardHome').style.display
-  );
-
+  
   businessModuleIds.forEach(id => {
     const module = document.getElementById(id);
     console.log('Module:', id, 'Found:', !!module);
@@ -4678,12 +4671,7 @@ module.style.setProperty(
 );
     }
   });
-      alert(
-    'AFTER CHANGE\nCustomers: ' +
-    document.getElementById('customersModule').style.display +
-    '\nDashboard: ' +
-    document.getElementById('dashboardHome').style.display
-  );
+      
 
   businessModuleNavigation
     .querySelectorAll('button[data-module]')
@@ -4715,7 +4703,7 @@ document.addEventListener('click', event => {
   showBusinessModule(button.dataset.module);
 
 });
-alert('NAVIGATION INITIALIZED');
+
 showBusinessModule('dashboardHome');
   }
   
