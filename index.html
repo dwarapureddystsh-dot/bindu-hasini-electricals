@@ -3497,6 +3497,39 @@ const pdfBlob = doc.output('blob');
   }
 });
 
+const deleteButton = document.createElement('button');
+
+deleteButton.type = 'button';
+deleteButton.textContent = 'Delete';
+deleteButton.className = 'danger';
+
+deleteButton.addEventListener('click', async () => {
+
+  const confirmDelete = confirm(
+    'Are you sure you want to delete quotation ' +
+    quotation.document_number + '?'
+  );
+
+  if (!confirmDelete) return;
+
+  const { error } = await supabase
+    .from('documents')
+    .delete()
+    .eq('id', quotation.id)
+    .eq('document_type', 'quotation');
+
+  if (error) {
+    alert('Quotation delete failed: ' + error.message);
+    return;
+  }
+
+  alert('Quotation deleted successfully!');
+
+  await loadQuotationHistory();
+});
+
+actionTd.appendChild(deleteButton);
+    
 actionTd.appendChild(whatsappButton);
     tr.appendChild(actionTd);
 
