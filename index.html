@@ -4691,6 +4691,7 @@ module.style.setProperty(
 if (businessModuleNavigation) {
 
   businessModuleNavigation.addEventListener('click', event => {
+    alert('Navigation click detected');
 
     const button = event.target.closest('button[data-module]');
 
