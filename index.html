@@ -4663,7 +4663,7 @@ console.log('BHE NAVIGATION INITIALIZED:', !!businessModuleNavigation);
 
     if (module) {
 module.classList.toggle('module-hidden', id !== moduleId);
-
+module.hidden = (id !== moduleId);
 module.style.setProperty(
   'display',
   id === moduleId ? 'block' : 'none',
