@@ -1162,6 +1162,7 @@ $('cancelEdit').addEventListener('click',resetForm);
 $('searchCustomer').addEventListener('input',renderCustomers);
 
 $('loginForm').addEventListener('submit',async event => {
+    $('message').textContent = 'Login button detected';
   event.preventDefault();
   $('message').textContent = 'Logging in...';
   const {data,error} = await supabase.auth.signInWithPassword({
