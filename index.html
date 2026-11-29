@@ -4654,10 +4654,13 @@ async function showBusinessModule(moduleId) {
     console.log('Module:', id, 'Found:', !!module);
 
     if (module) {
-      module.classList.toggle(
-        'module-hidden',
-        id !== moduleId
-      );
+      if (id === moduleId) {
+  module.classList.remove('module-hidden');
+  module.style.display = 'block';
+} else {
+  module.classList.add('module-hidden');
+  module.style.display = 'none';
+      }
     }
   });
 
