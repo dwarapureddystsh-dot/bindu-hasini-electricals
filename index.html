@@ -4651,6 +4651,7 @@ async function showBusinessModule(moduleId) {
 
   businessModuleIds.forEach(id => {
     const module = document.getElementById(id);
+    console.log('Module:', id, 'Found:', !!module);
 
     if (module) {
       module.classList.toggle(
