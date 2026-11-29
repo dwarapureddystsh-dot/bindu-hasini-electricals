@@ -958,6 +958,13 @@ const SUPABASE_KEY = 'sb_publishable_tCWvgIeoT-BVpLL2sCWYIg_UctH_Egj';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
   alert('BHE JavaScript started');
+  window.addEventListener('error', function(event) {
+  alert('JS ERROR: ' + event.message + ' Line: ' + event.lineno);
+});
+
+window.addEventListener('unhandledrejection', function(event) {
+  alert('ASYNC ERROR: ' + event.reason);
+});
 
 const $ = id => document.getElementById(id);
 let customerData = [];
