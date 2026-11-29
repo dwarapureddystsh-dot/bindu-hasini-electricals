@@ -4162,7 +4162,8 @@ const businessModuleIds = [
   'reportsModule'
 ];
 
-function showBusinessModule(moduleId) {
+
+async function showBusinessModule(moduleId) {
 
   businessModuleIds.forEach(id => {
     const module = document.getElementById(id);
@@ -4183,8 +4184,15 @@ function showBusinessModule(moduleId) {
         button.dataset.module === moduleId
       );
     });
-}
 
+  if (moduleId === 'salesModule') {
+    await loadInvoiceCustomers();
+    await loadInvoiceInventory();
+    await loadInvoiceHistory();
+    await loadQuotationHistory();
+  }
+}
+  
 if (businessModuleNavigation) {
 
   businessModuleNavigation.addEventListener('click', event => {
@@ -4197,7 +4205,8 @@ if (businessModuleNavigation) {
   });
 
   showBusinessModule('dashboardHome');
-}
+  }
+  
 </script>
 </body>
 </html>
