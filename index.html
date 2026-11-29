@@ -2706,7 +2706,7 @@ async function loadInvoiceHistory() {
   }
 
   const customerMap = {};
-  window.customerInvoiceData || []).forEach(c => {
+  customerInvoiceData.forEach(c => {
     customerMap[c.id] = c.name;
   });
 
