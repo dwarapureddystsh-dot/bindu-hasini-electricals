@@ -4647,15 +4647,14 @@ const businessModuleIds = [
   'reportsModule'
 ];
   async function showBusinessModule(moduleId) {
-    alert(
-  'Selected Module: ' + moduleId +
-  '\nCustomers display: ' +
-  document.getElementById('customersModule').style.display +
-  '\nDashboard display: ' +
-  document.getElementById('dashboardHome').style.display
-);
 
-
+  alert(
+    'Selected Module: ' + moduleId +
+    '\nCustomers display: ' +
+    document.getElementById('customersModule').style.display +
+    '\nDashboard display: ' +
+    document.getElementById('dashboardHome').style.display
+  );
 
   businessModuleIds.forEach(id => {
     const module = document.getElementById(id);
