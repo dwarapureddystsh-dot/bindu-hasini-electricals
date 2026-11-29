@@ -4678,6 +4678,12 @@ module.style.setProperty(
 );
     }
   });
+      alert(
+    'AFTER CHANGE\nCustomers: ' +
+    document.getElementById('customersModule').style.display +
+    '\nDashboard: ' +
+    document.getElementById('dashboardHome').style.display
+  );
 
   businessModuleNavigation
     .querySelectorAll('button[data-module]')
