@@ -4695,20 +4695,21 @@ module.style.setProperty(
   }
 }
   
-if (businessModuleNavigation) {
+document.addEventListener('click', event => {
 
-  businessModuleNavigation.addEventListener('click', event => {
-    alert('Navigation click detected');
+  const button = event.target.closest(
+    '#moduleNavigation button[data-module]'
+  );
 
-    const button = event.target.closest('button[data-module]');
+  if (!button) return;
 
-    if (!button) return;
+  event.preventDefault();
 
-    showBusinessModule(button.dataset.module);
-  });
+  showBusinessModule(button.dataset.module);
 
-  showBusinessModule('dashboardHome');
-  }
+});
+
+showBusinessModule('dashboardHome');
   
 </script>
 </body>
