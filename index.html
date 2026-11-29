@@ -4690,7 +4690,7 @@ module.style.setProperty(
     await loadQuotationHistory();
   }
 }
-  
+  if (businessModuleNavigation) {
 document.addEventListener('click', event => {
 
   const button = event.target.closest(
@@ -4706,6 +4706,7 @@ document.addEventListener('click', event => {
 });
 
 showBusinessModule('dashboardHome');
+  }
   
 </script>
 </body>
