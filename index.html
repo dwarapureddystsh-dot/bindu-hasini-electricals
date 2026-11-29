@@ -4633,16 +4633,9 @@ await loadSupplierPaymentHistory();
   // Dashboard Module Navigation
 
 const businessModuleNavigation =
-  if (!businessModuleNavigation) {
-  alert('ERROR: moduleNavigation element not found');
-} else {
-  alert('SUCCESS: moduleNavigation element found');
-}
   document.getElementById('moduleNavigation');
-  console.log('BHE NAVIGATION INITIALIZED');
-  console.log('Navigation found:', !!businessModuleNavigation);
 
-const businessModuleIds = [
+console.log('BHE NAVIGATION INITIALIZED:', !!businessModuleNavigation);
   'dashboardHome',
   'customersModule',
   'enquiriesModule',
