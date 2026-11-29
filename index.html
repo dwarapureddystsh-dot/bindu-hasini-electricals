@@ -4655,13 +4655,13 @@ const businessModuleIds = [
     console.log('Module:', id, 'Found:', !!module);
 
     if (module) {
-      if (id === moduleId) {
-  module.classList.remove('module-hidden');
-  module.style.display = 'block';
-} else {
-  module.classList.add('module-hidden');
-  module.style.display = 'none';
-      }
+module.classList.toggle('module-hidden', id !== moduleId);
+
+module.style.setProperty(
+  'display',
+  id === moduleId ? 'block' : 'none',
+  'important'
+);
     }
   });
 
