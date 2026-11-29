@@ -2799,6 +2799,38 @@ if (error) {
   await loadInvoiceHistory();
 });
   actionTd.appendChild(viewButton);
+    const whatsappButton = document.createElement('button');
+whatsappButton.type = 'button';
+whatsappButton.textContent = 'WhatsApp';
+
+whatsappButton.addEventListener('click', async () => {
+  const customer = customerInvoiceData.find(
+    c => c.id === invoice.customer_id
+  );
+
+  if (!customer || !customer.phone) {
+    alert('Customer phone number not available.');
+    return;
+  }
+
+  const { data: lines, error } = await supabase
+    .from('document_lines')
+    .select('item_description, quantity, unit_price, tax_percent, line_total')
+    .eq('document_id', invoice.id);
+
+  if (error) {
+    alert('Invoice items error: ' + error.message);
+    return;
+  }
+
+  if (!lines || lines.length === 0) {
+    alert('Invoice items not found.');
+    return;
+  }
+
+  // PDF generation code next step lo add cheddam
+});
+actionTd.appendChild(whatsappButton);
     actionTd.appendChild(paymentButton);
     const historyButton = document.createElement('button');
 historyButton.type = 'button';
