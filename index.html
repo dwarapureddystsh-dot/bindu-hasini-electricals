@@ -984,10 +984,14 @@ async function showDashboard(user) {
   $('login').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
   $('welcome').textContent = 'Welcome to BINDU HASINI ELECTRICALS G A RAJU';
-  await loadCustomers();
+    await loadCustomers();
   await loadOtherCounts();
-  await loadCustomers();
-  await loadOtherCounts();
+
+  await loadInvoiceCustomers();
+  await loadInvoiceInventory();
+  await loadInvoiceHistory();
+  await loadQuotationHistory();
+
   await loadBusinessExpenses();
   await loadMonthlyBusinessSummary();
   await loadMonthlyBusinessChart();
