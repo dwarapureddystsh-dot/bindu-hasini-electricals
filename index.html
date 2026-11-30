@@ -4689,12 +4689,17 @@ module.style.setProperty(
       );
     });
 
-  if (moduleId === 'salesModule' || moduleId === 'dashboardHome') {
+  if (moduleId === 'purchasesModule') {
+    await loadInventory();
+    loadPurchaseItems();
+}
+
+if (moduleId === 'salesModule' || moduleId === 'dashboardHome') {
     await loadInvoiceCustomers();
     await loadInvoiceInventory();
     await loadInvoiceHistory();
     await loadQuotationHistory();
-  }
+}
 }
   if (businessModuleNavigation) {
 document.addEventListener('click', event => {
