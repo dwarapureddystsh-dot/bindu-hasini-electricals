@@ -1919,7 +1919,6 @@ function loadPurchaseItems() {
   select.innerHTML = '<option value="">Select Inventory Item</option>';
 
   const items = (inventoryData || [])
-    .filter(item => item.is_active !== false)
     .sort((a, b) => a.item_name.localeCompare(b.item_name));
 
   items.forEach(item => {
@@ -1928,7 +1927,7 @@ function loadPurchaseItems() {
     option.textContent = item.item_name;
     select.appendChild(option);
   });
-}  
+  }
 function calculatePurchaseTotal() {
   const quantity = Number($('purchaseQuantity').value || 0);
   const rate = Number($('purchaseRate').value || 0);
