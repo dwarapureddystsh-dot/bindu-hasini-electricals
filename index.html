@@ -3429,6 +3429,7 @@ $('quotationDate').value =
       }
 
       const customerName = customer ? customer.name : 'Unknown Customer';
+      const customerAddress = customer?.address || 'Address not available';
 
       const printWindow = window.open('', '_blank');
 
@@ -3456,6 +3457,7 @@ $('quotationDate').value =
           <p>Quotation No: ${quotation.document_number}</p>
           <p>Date: ${quotation.document_date}</p>
           <p>Customer: ${customerName}</p>
+          <p>Address: ${customerAddress}</p>
 
           <table>
             <thead>
