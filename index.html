@@ -1550,7 +1550,7 @@ async function loadInventory() {
   }
 
   inventoryData = data || [];
-
+loadPurchaseItems();
 const activeItems = inventoryData.filter(item => item.is_active !== false);
 
 const totalStock = activeItems.reduce(
