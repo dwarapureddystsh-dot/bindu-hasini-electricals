@@ -3664,14 +3664,23 @@ doc.text('CUSTOMER DETAILS', margin, y);
 
 y += 7;
 
+const customerAddress = doc.splitTextToSize(
+  'Address: ' + String(customer.address || 'N/A'),
+  170
+);
+
+const customerBoxHeight = Math.max(
+  36,
+  25 + customerAddress.length * 4
+);
+
 doc.setFillColor(240, 245, 250);
-doc.roundedRect(margin, y, 182, 29, 2, 2, 'F');
+doc.roundedRect(margin, y, 182, customerBoxHeight, 2, 2, 'F');
 
 doc.setFontSize(10);
 doc.setFont('helvetica', 'bold');
 doc.setTextColor(...navy);
-
-doc.text(String(customer.name || 'Customer'), 19, y + 10);
+doc.text(String(customer.name || 'Customer'), 19, y + 8);
 
 doc.setFontSize(8);
 doc.setFont('helvetica', 'normal');
@@ -3680,9 +3689,13 @@ doc.setTextColor(...grey);
 doc.text(
   'Phone: ' + String(customer.phone || 'N/A'),
   19,
-  y + 18
+  y + 16
 );
 
+doc.text(customerAddress, 19, y + 24);
+
+// ITEMS TABLE START
+y += customerBoxHeight + 8;
 // ITEMS TABLE START
 y += 37;
     
