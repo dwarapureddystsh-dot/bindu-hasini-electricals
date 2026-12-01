@@ -1097,12 +1097,11 @@ function renderCustomers() {
     $('customerRows').appendChild(tr);
   });
 }
-
-function downloadCustomersSheet() {
+window.downloadCustomersSheet = function() {
   if (!customerData.length) {
     alert('No customers available.');
     return;
-  }
+  };
 
   const rows = [
     ['S.No', 'Customer Name', 'Phone Number', 'Address'],
