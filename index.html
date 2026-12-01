@@ -1090,6 +1090,7 @@ function renderCustomers() {
 
     action.append(viewPDF, downloadPDF, edit, del);
     tr.appendChild(action);
+    $('customerRows').appendChild(tr);
   });
 }
 
@@ -1128,8 +1129,9 @@ function viewCustomerPDF(c) {
 function downloadCustomerPDF(c) {
   const doc = createCustomerPDF(c);
   if (doc) doc.save('Customer-' + (c.name || 'Details') + '.pdf');
-    }
-    
+}
+
+function loadQuotationCustomers() {
   const select = $('quotationCustomer');
   if (!select) return;
 
@@ -1146,8 +1148,8 @@ function downloadCustomerPDF(c) {
     option.textContent = customer.name + (customer.phone ? ' - ' + customer.phone : '');
     select.appendChild(option);
   });
-                   }
-$('customerForm').addEventListener('submit', async event => {
+      }
+  $('customerForm').addEventListener
   event.preventDefault();
   $('saveCustomer').disabled = true;
   showMessage('Saving customer...');
