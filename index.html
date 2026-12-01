@@ -1149,7 +1149,7 @@ function loadQuotationCustomers() {
     select.appendChild(option);
   });
       }
-  $('customerForm').addEventListener
+  $('customerForm').addEventListener('submit', async event => {
   event.preventDefault();
   $('saveCustomer').disabled = true;
   showMessage('Saving customer...');
