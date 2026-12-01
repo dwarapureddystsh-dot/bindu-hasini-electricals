@@ -1043,8 +1043,10 @@ if (quotationDateInput) {
 }
 }
 
+
 function renderCustomers() {
   const term = $('searchCustomer').value.trim().toLowerCase();
+
   const filtered = customerData.filter(c =>
     (c.name || '').toLowerCase().includes(term) ||
     (c.phone || '').toLowerCase().includes(term)
@@ -1053,24 +1055,45 @@ function renderCustomers() {
   $('customerRows').replaceChildren();
 
   if (!filtered.length) {
-    const tr = document.createElement('tr');
-    const td = document.createElement('td');
-    td.colSpan = 7;
-    td.textContent = 'No customers found.';
-    tr.appendChild(td);
-    $('customerRows').appendChild(tr);
+    $('customerRows').innerHTML =
+      '<tr><td colspan="5">No customers found.</td></tr>';
     return;
   }
 
   filtered.forEach(c => {
     const tr = document.createElement('tr');
-    [c.name,c.phone,c.email,c.address].forEach(value => {
+
+    [c.name, c.phone, c.email, c.address].forEach(value => {
       const td = document.createElement('td');
       td.textContent = value || '-';
       tr.appendChild(td);
     });
 
-    function createCustomerPDF(c) {
+    const action = document.createElement('td');
+
+    const viewPDF = document.createElement('button');
+    viewPDF.textContent = 'View PDF';
+    viewPDF.addEventListener('click', () => viewCustomerPDF(c));
+
+    const downloadPDF = document.createElement('button');
+    downloadPDF.textContent = 'Download PDF';
+    downloadPDF.addEventListener('click', () => downloadCustomerPDF(c));
+
+    const edit = document.createElement('button');
+    edit.textContent = 'Edit';
+    edit.addEventListener('click', () => editCustomer(c.id));
+
+    const del = document.createElement('button');
+    del.textContent = 'Delete';
+    del.className = 'danger';
+    del.addEventListener('click', () => deleteCustomer(c.id));
+
+    action.append(viewPDF, downloadPDF, edit, del);
+    tr.appendChild(action);
+  });
+}
+
+function createCustomerPDF(c) {
   const JsPDF = window.jspdf?.jsPDF || window.jsPDF;
 
   if (!JsPDF) {
@@ -1082,10 +1105,8 @@ function renderCustomers() {
 
   doc.setFontSize(18);
   doc.text('BINDU HASINI ELECTRICALS', 15, 20);
-
   doc.setFontSize(14);
   doc.text('CUSTOMER DETAILS', 15, 35);
-
   doc.setFontSize(11);
   doc.text('Name: ' + (c.name || '-'), 15, 50);
   doc.text('Mobile: ' + (c.phone || '-'), 15, 60);
@@ -1094,7 +1115,6 @@ function renderCustomers() {
   const address = doc.splitTextToSize(
     'Address: ' + (c.address || '-'), 175
   );
-
   doc.text(address, 15, 80);
 
   return doc;
@@ -1102,22 +1122,14 @@ function renderCustomers() {
 
 function viewCustomerPDF(c) {
   const doc = createCustomerPDF(c);
-  if (!doc) return;
-
-  const url = URL.createObjectURL(doc.output('blob'));
-  window.open(url, '_blank');
+  if (doc) window.open(URL.createObjectURL(doc.output('blob')), '_blank');
 }
 
 function downloadCustomerPDF(c) {
   const doc = createCustomerPDF(c);
-  if (!doc) return;
-
-  doc.save('Customer-' + (c.name || 'Details') + '.pdf');
-}
-    $('customerRows').appendChild(tr);
-  });
-}
-function loadQuotationCustomers() {
+  if (doc) doc.save('Customer-' + (c.name || 'Details') + '.pdf');
+    }
+    
   const select = $('quotationCustomer');
   if (!select) return;
 
