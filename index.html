@@ -2524,7 +2524,9 @@ function addInvoiceItemRow() {
   taxInput.type = 'number';
   taxInput.min = '0';
   taxInput.step = '0.01';
-  taxInput.value = $('enableInvoiceGST').checked ? '18' : '0';
+  const gstCheckbox = $('enableInvoiceGST');
+taxInput.value = gstCheckbox && gstCheckbox.checked ? '18' : '0';
+taxInput.disabled = !gstCheckbox || !gstCheckbox.checked;
 taxInput.disabled = !$('enableInvoiceGST').checked;
   taxInput.required = true;
   taxCell.appendChild(taxInput);
