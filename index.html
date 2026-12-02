@@ -1400,7 +1400,11 @@ const cancelEditButton = $('cancelEdit');
 if (cancelEditButton) {
   cancelEditButton.addEventListener('click', resetForm);
 } 
-$('searchCustomer').addEventListener('input',renderCustomers);
+const searchCustomerInput = $('searchCustomer');
+
+if (searchCustomerInput) {
+  searchCustomerInput.addEventListener('input', renderCustomers);
+}
 
 $('loginForm').addEventListener('submit',async event => {
     $('message').textContent = 'Login button detected';
