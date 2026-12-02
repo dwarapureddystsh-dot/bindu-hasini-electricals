@@ -1058,7 +1058,8 @@ if (quotationDateInput) {
 
 
 function renderCustomers() {
-  const term = $('searchCustomer').value.trim().toLowerCase();
+  const searchInput = $('searchCustomer');
+const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
   const filtered = customerData.filter(c =>
     (c.name || '').toLowerCase().includes(term) ||
