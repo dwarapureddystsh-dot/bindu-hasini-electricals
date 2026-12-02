@@ -1395,7 +1395,11 @@ function resetForm() {
   $('cancelEdit').classList.add('hidden');
 }
 
-$('cancelEdit').addEventListener('click',resetForm);
+const cancelEditButton = $('cancelEdit');
+
+if (cancelEditButton) {
+  cancelEditButton.addEventListener('click', resetForm);
+} 
 $('searchCustomer').addEventListener('input',renderCustomers);
 
 $('loginForm').addEventListener('submit',async event => {
