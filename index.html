@@ -3616,20 +3616,7 @@ const doc = new jsPDF();
 const pageWidth = 210;
 const margin = 14;
 let y = 15;
-// LIGHT RICE GRAINS BACKGROUND
-doc.setDrawColor(238, 231, 215);
-doc.setLineWidth(0.35);
 
-for (let row = 0; row < 9; row++) {
-  for (let col = 0; col < 7; col++) {
-    const x = 12 + col * 29 + (row % 2) * 12;
-    const yPos = 68 + row * 23;
-
-    doc.ellipse(x, yPos, 5, 1.4, 'S');
-    doc.ellipse(x + 7, yPos + 3, 5, 1.4, 'S');
-    doc.ellipse(x + 3, yPos + 7, 5, 1.4, 'S');
-  }
-  }
 const navy = [20, 43, 75];
 const blue = [36, 91, 145];
 const light = [240, 245, 250];
