@@ -4311,51 +4311,9 @@ $('expenseLodge').addEventListener('input', calculateTravelExpense);
 $('expenseOther').addEventListener('input', calculateTravelExpense);
 
 // Save Travel Expense
-$('expenseForm').addEventListener('submit', async function(event) {
-  event.preventDefault();
 
-  const message = $('expenseMessage');
-  message.textContent = 'Saving expense...';
 
-  const travel = Number($('expenseAmount').value) || 0;
-  const lodge = Number($('expenseLodge').value) || 0;
-  const other = Number($('expenseOther').value) || 0;
-  const total = travel + lodge + other;
 
-  const { error } = await supabase
-    .from('business_expenses')
-    .insert({
-      category: 'Travel & Service',
-      amount: total,
-      expense_date: $('expenseDate').value,
-      payment_method: 'Not specified',
-      description: $('expenseDescription').value.trim(),
-      customer_name: $('expenseCustomer').value.trim(),
-      from_location: $('expenseFrom').value.trim(),
-      to_location: $('expenseTo').value.trim(),
-      kilometres: Number($('expenseKM').value) || 0,
-      vehicle_type: $('expenseVehicle').value,
-      travel_amount: travel,
-      lodge_amount: lodge,
-      other_amount: other,
-      remarks: $('expenseDescription').value.trim()
-    });
-
-  if (error) {
-    message.textContent = 'Save failed: ' + error.message;
-    return;
-  }
-
-  message.textContent = 'Expense saved successfully!';
-  this.reset();
-
-  $('expenseLodge').value = 0;
-  $('expenseOther').value = 0;
-  $('expenseTotal').textContent = '0.00';
-  $('expenseAmount').readOnly = false;
-
-  await loadBusinessExpenses();
-});
 function calculateTravelExpense() {
   const vehicle = $('expenseVehicle').value;
   const km = Number($('expenseKM').value) || 0;
