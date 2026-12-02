@@ -1263,19 +1263,19 @@ window.downloadCustomersSheet = function() {
   return doc;
 }
 
-function viewCustomersListPDF() {
+window.viewCustomersListPDF = function() {
   const doc = createCustomersListPDF();
   if (doc) {
     window.open(URL.createObjectURL(doc.output('blob')), '_blank');
   }
-}
+};
 
-function printCustomersListPDF() {
+window.printCustomersListPDF = function() {
   const doc = createCustomersListPDF();
   if (doc) {
     window.open(URL.createObjectURL(doc.output('blob')), '_blank');
   }
-  } 
+};
 function createCustomerPDF(c) {
   const JsPDF = window.jspdf?.jsPDF || window.jsPDF;
 
