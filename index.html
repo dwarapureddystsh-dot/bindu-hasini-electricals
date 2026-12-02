@@ -1139,7 +1139,142 @@ window.downloadCustomersSheet = function() {
   link.click();
   URL.revokeObjectURL(url);
 }
-  
+  function createCustomersListPDF() {
+  if (!customerData || customerData.length === 0) {
+    alert('No customers available.');
+    return null;
+  }
+
+  const JsPDF = window.jspdf?.jsPDF || window.jsPDF;
+  if (!JsPDF) {
+    alert('PDF library not loaded.');
+    return null;
+  }
+
+  const doc = new JsPDF('landscape', 'mm', 'a4');
+
+  const pageWidth = 297;
+  const margin = 8;
+  const widths = [12, 62, 42, 165];
+  const headers = ['S.No', 'Customer Name', 'Phone Number', 'Address'];
+
+  function drawHeader() {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(15);
+    doc.setTextColor(23, 54, 93);
+    doc.text('BINDU HASINI ELECTRICALS', pageWidth / 2, 13, {
+      align: 'center'
+    });
+
+    doc.setFontSize(10);
+    doc.text('CUSTOMER LIST', pageWidth / 2, 20, {
+      align: 'center'
+    });
+
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Total Customers: ' + customerData.length, margin, 26);
+
+    let x = margin;
+    const y = 30;
+
+    headers.forEach((header, i) => {
+      doc.setFillColor(23, 54, 93);
+      doc.setDrawColor(200, 200, 200);
+      doc.rect(x, y, widths[i], 9, 'FD');
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.text(header, x + 2, y + 6);
+
+      x += widths[i];
+    });
+
+    return 39;
+  }
+
+  let y = drawHeader();
+
+  customerData.forEach((c, index) => {
+    const nameLines = doc.splitTextToSize(c.name || '-', 58);
+    const phoneLines = doc.splitTextToSize(c.phone || '-', 38);
+    const addressLines = doc.splitTextToSize(c.address || '-', 161);
+
+    const lineCount = Math.max(
+      nameLines.length,
+      phoneLines.length,
+      addressLines.length,
+      1
+    );
+
+    const rowHeight = Math.max(10, lineCount * 4 + 4);
+
+    if (y + rowHeight > 195) {
+      doc.addPage();
+      y = drawHeader();
+    }
+
+    const values = [
+      String(index + 1),
+      nameLines,
+      phoneLines,
+      addressLines
+    ];
+
+    let x = margin;
+
+    widths.forEach((width, i) => {
+      doc.setDrawColor(190, 190, 190);
+      doc.setFillColor(255, 255, 255);
+      doc.rect(x, y, width, rowHeight, 'FD');
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(30, 30, 30);
+
+      doc.text(
+        i === 0 ? values[i] : values[i],
+        x + 2,
+        y + 5
+      );
+
+      x += width;
+    });
+
+    y += rowHeight;
+  });
+
+  const totalPages = doc.internal.getNumberOfPages();
+
+  for (let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+    doc.setFontSize(8);
+    doc.setTextColor(100, 100, 100);
+    doc.text(
+      'Page ' + i + ' of ' + totalPages,
+      pageWidth - margin,
+      205,
+      { align: 'right' }
+    );
+  }
+
+  return doc;
+}
+
+function viewCustomersListPDF() {
+  const doc = createCustomersListPDF();
+  if (doc) {
+    window.open(URL.createObjectURL(doc.output('blob')), '_blank');
+  }
+}
+
+function printCustomersListPDF() {
+  const doc = createCustomersListPDF();
+  if (doc) {
+    window.open(URL.createObjectURL(doc.output('blob')), '_blank');
+  }
+      }
 function createCustomerPDF(c) {
   const JsPDF = window.jspdf?.jsPDF || window.jsPDF;
 
