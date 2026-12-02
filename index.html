@@ -4225,80 +4225,364 @@ showDashboard = async function(user) {
   }
 };
     
+
 async function loadBusinessExpenses() {
-  const { data, error } = await supabase
-    .from('business_expenses')
-    .select('*')
-    .order('expense_date', { ascending: false });
+const { data, error } = await supabase
+.from('business_expenses')
+.select('*')
+.order('expense_date', { ascending: false });
 
-  const tbody = $('expenseHistoryRows');
+const tbody = $('expenseHistoryRows');
+if (!tbody) return;
 
-  if (error) {
-    tbody.innerHTML =
-      '<tr><td colspan="5">Expense load failed: ' +
-      error.message + '</td></tr>';
-    return;
-  }
+tbody.innerHTML = '';
 
-  tbody.innerHTML = '';
-
-  if (!data || data.length === 0) {
-    tbody.innerHTML =
-      '<tr><td colspan="5">No expenses yet.</td></tr>';
-    return;
-  }
-
-  data.forEach(expense => {
-    const tr = document.createElement('tr');
-
-    [
-      expense.expense_date,
-      expense.category,
-      '₹' + Number(expense.amount).toFixed(2),
-      expense.payment_method,
-      expense.description || '-'
-    ].forEach(value => {
-      const td = document.createElement('td');
-      td.textContent = value;
-      tr.appendChild(td);
-    });
-
-    tbody.appendChild(tr);
-  });
+if (error) {
+tbody.innerHTML =
+'<tr><td colspan="12">Expense load failed: ' +
+error.message + '</td></tr>';
+return;
 }
 
-$('expenseDate').value =
-  new Date().toISOString().split('T')[0];
+if (!data || data.length === 0) {
+tbody.innerHTML =
+'<tr><td colspan="12">No expenses yet.</td></tr>';
+return;
+}
 
+data.forEach((expense, index) => {
+const tr = document.createElement('tr');
+
+const values = [  
+  index + 1,  
+  expense.expense_date || '-',  
+  expense.customer_name || '-',  
+  expense.from_location || '-',  
+  expense.to_location || '-',  
+  expense.kilometres || 0,  
+  expense.vehicle_type || '-',  
+  '₹' + Number(expense.travel_amount || 0).toFixed(2),  
+  '₹' + Number(expense.lodge_amount || 0).toFixed(2),  
+  '₹' + Number(expense.other_amount || 0).toFixed(2),  
+  '₹' + (  
+    Number(expense.travel_amount || 0) +  
+    Number(expense.lodge_amount || 0) +  
+    Number(expense.other_amount || 0)  
+  ).toFixed(2),  
+  expense.remarks || '-'  
+];  
+
+values.forEach(value => {  
+  const td = document.createElement('td');  
+  td.textContent = value;  
+  tr.appendChild(td);  
+});  
+
+tbody.appendChild(tr);
+
+});
+}
+  
+function calculateTravelExpense() {
+  const vehicle = $('expenseVehicle').value;
+  const km = Number($('expenseKM').value) || 0;
+  const amountInput = $('expenseAmount');
+
+  if (vehicle === 'Bike') {
+    amountInput.value = (km * 4).toFixed(2);
+    amountInput.readOnly = true;
+  } else {
+    amountInput.readOnly = false;
+  }
+
+  const travel = Number(amountInput.value) || 0;
+  const lodge = Number($('expenseLodge').value) || 0;
+  const other = Number($('expenseOther').value) || 0;
+
+  $('expenseTotal').textContent =
+    (travel + lodge + other).toFixed(2);
+}
+
+// Automatic calculations
+$('expenseKM').addEventListener('input', calculateTravelExpense);
+$('expenseVehicle').addEventListener('change', calculateTravelExpense);
+$('expenseAmount').addEventListener('input', calculateTravelExpense);
+$('expenseLodge').addEventListener('input', calculateTravelExpense);
+$('expenseOther').addEventListener('input', calculateTravelExpense);
+
+// Save Travel Expense
 $('expenseForm').addEventListener('submit', async function(event) {
   event.preventDefault();
 
   const message = $('expenseMessage');
   message.textContent = 'Saving expense...';
 
+  const travel = Number($('expenseAmount').value) || 0;
+  const lodge = Number($('expenseLodge').value) || 0;
+  const other = Number($('expenseOther').value) || 0;
+  const total = travel + lodge + other;
+
   const { error } = await supabase
     .from('business_expenses')
     .insert({
-      category: $('expenseCategory').value,
-      amount: Number($('expenseAmount').value),
+      category: 'Travel & Service',
+      amount: total,
       expense_date: $('expenseDate').value,
-      payment_method: $('expenseMethod').value,
-      description: $('expenseDescription').value.trim()
+      payment_method: 'Not specified',
+      description: $('expenseDescription').value.trim(),
+      customer_name: $('expenseCustomer').value.trim(),
+      from_location: $('expenseFrom').value.trim(),
+      to_location: $('expenseTo').value.trim(),
+      kilometres: Number($('expenseKM').value) || 0,
+      vehicle_type: $('expenseVehicle').value,
+      travel_amount: travel,
+      lodge_amount: lodge,
+      other_amount: other,
+      remarks: $('expenseDescription').value.trim()
     });
 
   if (error) {
-    message.textContent = 'Expense save failed: ' + error.message;
+    message.textContent = 'Save failed: ' + error.message;
     return;
   }
 
   message.textContent = 'Expense saved successfully!';
   this.reset();
 
-  $('expenseDate').value =
-    new Date().toISOString().split('T')[0];
+  $('expenseLodge').value = 0;
+  $('expenseOther').value = 0;
+  $('expenseTotal').textContent = '0.00';
+  $('expenseAmount').readOnly = false;
 
   await loadBusinessExpenses();
 });
+function calculateTravelExpense() {
+  const vehicle = $('expenseVehicle').value;
+  const km = Number($('expenseKM').value) || 0;
+
+  if (vehicle === 'Bike') {
+    $('expenseAmount').value = (km * 4).toFixed(2);
+    $('expenseAmount').readOnly = true;
+  } else {
+    $('expenseAmount').readOnly = false;
+  }
+
+  const travel = Number($('expenseAmount').value) || 0;
+  const lodge = Number($('expenseLodge').value) || 0;
+  const other = Number($('expenseOther').value) || 0;
+
+  $('expenseTotal').textContent =
+    (travel + lodge + other).toFixed(2);
+}
+
+$('expenseKM').addEventListener('input', calculateTravelExpense);
+$('expenseVehicle').addEventListener('change', calculateTravelExpense);
+$('expenseAmount').addEventListener('input', calculateTravelExpense);
+$('expenseLodge').addEventListener('input', calculateTravelExpense);
+$('expenseOther').addEventListener('input', calculateTravelExpense);
+  $('expenseForm').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const message = $('expenseMessage');
+  message.textContent = 'Saving expense...';
+
+  const vehicle = $('expenseVehicle').value;
+  const km = Number($('expenseKM').value) || 0;
+  const travel = Number($('expenseAmount').value) || 0;
+  const lodge = Number($('expenseLodge').value) || 0;
+  const other = Number($('expenseOther').value) || 0;
+  const total = travel + lodge + other;
+
+  if (vehicle === 'Bike' && km <= 0) {
+    message.textContent = 'Please enter Bike kilometres.';
+    return;
+  }
+
+  if (travel < 0 || lodge < 0 || other < 0) {
+    message.textContent = 'Amounts cannot be negative.';
+    return;
+  }
+
+  const { error } = await supabase
+    .from('business_expenses')
+    .insert({
+      category: 'Travel & Service',
+      amount: total,
+      expense_date: $('expenseDate').value,
+      payment_method: 'Not specified',
+      description: $('expenseDescription').value.trim(),
+      customer_name: $('expenseCustomer').value.trim(),
+      from_location: $('expenseFrom').value.trim(),
+      to_location: $('expenseTo').value.trim(),
+      kilometres: km,
+      vehicle_type: vehicle,
+      travel_amount: travel,
+      lodge_amount: lodge,
+      other_amount: other,
+      remarks: $('expenseDescription').value.trim()
+    });
+
+  if (error) {
+    message.textContent = 'Save failed: ' + error.message;
+    return;
+  }
+
+  message.textContent = 'Expense saved successfully!';
+
+  this.reset();
+
+  $('expenseLodge').value = 0;
+  $('expenseOther').value = 0;
+  $('expenseAmount').readOnly = false;
+  $('expenseTotal').textContent = '0.00';
+  $('expenseDate').value = new Date().toISOString().split('T')[0];
+
+  await loadBusinessExpenses();
+});
+// View All Expenses / Print
+$('viewExpensesPDF').addEventListener('click', async function() {
+  const { data, error } = await supabase
+    .from('business_expenses')
+    .select('*')
+    .order('expense_date', { ascending: true });
+
+  if (error) {
+    alert('Unable to load expenses: ' + error.message);
+    return;
+  }
+
+  if (!data || !data.length) {
+    alert('No expenses available.');
+    return;
+  }
+
+  const rows = data.map((e, i) => {
+    const total = Number(e.travel_amount || 0) +
+      Number(e.lodge_amount || 0) +
+      Number(e.other_amount || 0);
+
+    return `<tr>
+      <td>${i + 1}</td>
+      <td>${e.expense_date || ''}</td>
+      <td>${e.customer_name || ''}</td>
+      <td>${e.from_location || ''}</td>
+      <td>${e.to_location || ''}</td>
+      <td>${e.kilometres || 0}</td>
+      <td>${e.vehicle_type || ''}</td>
+      <td>${Number(e.travel_amount || 0).toFixed(2)}</td>
+      <td>${Number(e.lodge_amount || 0).toFixed(2)}</td>
+      <td>${Number(e.other_amount || 0).toFixed(2)}</td>
+      <td>${total.toFixed(2)}</td>
+      <td>${e.remarks || ''}</td>
+    </tr>`;
+  }).join('');
+
+  const grandTotal = data.reduce((sum, e) =>
+    sum + Number(e.travel_amount || 0) +
+    Number(e.lodge_amount || 0) +
+    Number(e.other_amount || 0), 0);
+
+  const printWindow = window.open('', '_blank');
+
+  if (!printWindow) {
+    alert('Please allow pop-ups to print expenses.');
+    return;
+  }
+
+  printWindow.document.write(`
+    <html>
+    <head>
+      <title>BHE Travel Expenses</title>
+      <style>
+        body { font-family: Arial; padding: 15px; }
+        h2 { text-align: center; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #777; padding: 6px; font-size: 11px; }
+        th { background: #eee; }
+        .total { text-align: right; font-weight: bold; }
+      </style>
+    </head>
+    <body>
+      <h2>BINDU HASINI ELECTRICALS</h2>
+      <h3>Travel & Service Expenses</h3>
+      <table>
+        <thead><tr>
+          <th>Sl.No</th><th>Date</th><th>Customer</th>
+          <th>From</th><th>To</th><th>KM</th>
+          <th>Vehicle</th><th>Amount</th><th>Lodge</th>
+          <th>Other</th><th>Total</th><th>Remarks</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <h3 class="total">Grand Total: ₹${grandTotal.toFixed(2)}</h3>
+      <script>window.onload = function() { window.print(); };</script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+});
+
+// Download Excel-compatible CSV
+$('downloadExpensesExcel').addEventListener('click', async function() {
+  const { data, error } = await supabase
+    .from('business_expenses')
+    .select('*')
+    .order('expense_date', { ascending: true });
+
+  if (error) {
+    alert('Download failed: ' + error.message);
+    return;
+  }
+
+  if (!data || !data.length) {
+    alert('No expenses available.');
+    return;
+  }
+
+  const headers = [
+    'Sl.No', 'Date', 'Customer', 'From', 'To', 'KM',
+    'Vehicle', 'Amount', 'Lodge', 'Other', 'Total', 'Remarks'
+  ];
+
+  const csvRows = [headers];
+
+  data.forEach((e, i) => {
+    const travel = Number(e.travel_amount || 0);
+    const lodge = Number(e.lodge_amount || 0);
+    const other = Number(e.other_amount || 0);
+
+    csvRows.push([
+      i + 1, e.expense_date, e.customer_name,
+      e.from_location, e.to_location, e.kilometres,
+      e.vehicle_type, travel, lodge, other,
+      travel + lodge + other, e.remarks
+    ]);
+  });
+
+  const csv = '\uFEFF' + csvRows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? '').replace(/"/g, '""') + '"'
+    ).join(',')
+  ).join('\r\n');
+
+  const blob = new Blob([csv], {
+    type: 'text/csv;charset=utf-8;'
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'BHE_Travel_Expenses.csv';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+
+$('expenseDate').value =
+  new Date().toISOString().split('T')[0];
+
+
   async function generateProfitLossReport() {
   const message = $('reportMessage');
   message.textContent = 'Generating report...';
