@@ -4238,14 +4238,14 @@ tbody.innerHTML = '';
 
 if (error) {
 tbody.innerHTML =
-'<tr><td colspan="12">Expense load failed: ' +
+'<tr><td colspan="13">Expense load failed: ' +
 error.message + '</td></tr>';
 return;
 }
 
 if (!data || data.length === 0) {
 tbody.innerHTML =
-'<tr><td colspan="12">No expenses yet.</td></tr>';
+'<tr><td colspan="13">No expenses yet.</td></tr>';
 return;
 }
 
@@ -4262,10 +4262,12 @@ const values = [
   expense.vehicle_type || '-',  
   '₹' + Number(expense.travel_amount || 0).toFixed(2),  
   '₹' + Number(expense.lodge_amount || 0).toFixed(2),  
+  '₹' + Number(expense.da_amount || 0).toFixed(2),
   '₹' + Number(expense.other_amount || 0).toFixed(2),  
   '₹' + (  
     Number(expense.travel_amount || 0) +  
     Number(expense.lodge_amount || 0) +  
+    Number(expense.da_amount || 0) +
     Number(expense.other_amount || 0)  
   ).toFixed(2),  
   expense.remarks || '-'  
