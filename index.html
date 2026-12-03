@@ -1423,7 +1423,7 @@ const searchCustomerInput = $('searchCustomer');
 if (searchCustomerInput) {
   searchCustomerInput.addEventListener('input', renderCustomers);
 }
-
+alert('LOGIN LISTENER REACHED');
 $('loginForm').addEventListener('submit',async event => {
     $('message').textContent = 'Login button detected';
   event.preventDefault();
