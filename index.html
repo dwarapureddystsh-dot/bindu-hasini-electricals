@@ -4306,35 +4306,6 @@ $('expenseVehicle').addEventListener('change', calculateTravelExpense);
 $('expenseAmount').addEventListener('input', calculateTravelExpense);
 $('expenseLodge').addEventListener('input', calculateTravelExpense);
 $('expenseOther').addEventListener('input', calculateTravelExpense);
-
-// Save Travel Expense
-
-
-
-function calculateTravelExpense() {
-  const vehicle = $('expenseVehicle').value;
-  const km = Number($('expenseKM').value) || 0;
-
-  if (vehicle === 'Bike') {
-    $('expenseAmount').value = (km * 4).toFixed(2);
-    $('expenseAmount').readOnly = true;
-  } else {
-    $('expenseAmount').readOnly = false;
-  }
-
-  const travel = Number($('expenseAmount').value) || 0;
-  const lodge = Number($('expenseLodge').value) || 0;
-  const other = Number($('expenseOther').value) || 0;
-
-  $('expenseTotal').textContent =
-    (travel + lodge + other).toFixed(2);
-}
-
-$('expenseKM').addEventListener('input', calculateTravelExpense);
-$('expenseVehicle').addEventListener('change', calculateTravelExpense);
-$('expenseAmount').addEventListener('input', calculateTravelExpense);
-$('expenseLodge').addEventListener('input', calculateTravelExpense);
-$('expenseOther').addEventListener('input', calculateTravelExpense);
   $('expenseForm').addEventListener('submit', async function(event) {
   event.preventDefault();
 
