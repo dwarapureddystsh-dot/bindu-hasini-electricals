@@ -4391,27 +4391,29 @@ $('viewExpensesPDF').addEventListener('click', async function() {
     return;
   }
 
-  const total = Number(e.travel_amount || 0) +
-      Number(e.lodge_amount || 0) +
-      Number(e.da_amount || 0) +
-      Number(e.other_amount || 0);
+  const rows = data.map((e, i) => {
+  const total =
+    Number(e.travel_amount || 0) +
+    Number(e.lodge_amount || 0) +
+    Number(e.da_amount || 0) +
+    Number(e.other_amount || 0);
 
-    return `<tr>
-      <td>${i + 1}</td>
-      <td>${e.expense_date || ''}</td>
-      <td>${e.customer_name || ''}</td>
-      <td>${e.from_location || ''}</td>
-      <td>${e.to_location || ''}</td>
-      <td>${e.kilometres || 0}</td>
-      <td>${e.vehicle_type || ''}</td>
-      <td>${Number(e.travel_amount || 0).toFixed(2)}</td>
-      <td>${Number(e.lodge_amount || 0).toFixed(2)}</td>
-      <td>${Number(e.da_amount || 0).toFixed(2)}</td>
-      <td>${Number(e.other_amount || 0).toFixed(2)}</td>
-      <td>${total.toFixed(2)}</td>
-      <td>${e.remarks || ''}</td>
-    </tr>`;
-  }).join('');
+  return `<tr>
+    <td>${i + 1}</td>
+    <td>${e.expense_date || ''}</td>
+    <td>${e.customer_name || ''}</td>
+    <td>${e.from_location || ''}</td>
+    <td>${e.to_location || ''}</td>
+    <td>${e.kilometres || 0}</td>
+    <td>${e.vehicle_type || ''}</td>
+    <td>${Number(e.travel_amount || 0).toFixed(2)}</td>
+    <td>${Number(e.lodge_amount || 0).toFixed(2)}</td>
+    <td>${Number(e.da_amount || 0).toFixed(2)}</td>
+    <td>${Number(e.other_amount || 0).toFixed(2)}</td>
+    <td>${total.toFixed(2)}</td>
+    <td>${e.remarks || ''}</td>
+  </tr>`;
+}).join('');
 
   const grandTotal = data.reduce((sum, e) =>
     sum + Number(e.travel_amount || 0) +
