@@ -4478,7 +4478,7 @@ $('downloadExpensesExcel').addEventListener('click', async function() {
 
   const headers = [
     'Sl.No', 'Date', 'Customer', 'From', 'To', 'KM',
-    'Vehicle', 'Amount', 'Lodge', 'Other', 'Total', 'Remarks'
+    'Vehicle', 'Amount', 'Lodge', 'DA', 'Other', 'Total', 'Remarks'
   ];
 
   const csvRows = [headers];
@@ -4487,12 +4487,12 @@ $('downloadExpensesExcel').addEventListener('click', async function() {
     const travel = Number(e.travel_amount || 0);
     const lodge = Number(e.lodge_amount || 0);
     const other = Number(e.other_amount || 0);
-
+const da = Number(e.da_amount || 0);
     csvRows.push([
       i + 1, e.expense_date, e.customer_name,
       e.from_location, e.to_location, e.kilometres,
-      e.vehicle_type, travel, lodge, other,
-      travel + lodge + other, e.remarks
+      e.vehicle_type, travel, lodge, da, other,
+travel + lodge + da + other, e.remarks
     ]);
   });
 
