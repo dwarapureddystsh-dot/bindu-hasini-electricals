@@ -1,4 +1,4 @@
-rucut8
+lrucut8
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4364,7 +4364,7 @@ async function loadBusinessExpenses() {
         Number(expense.da_amount || 0) +
         Number(expense.other_amount || 0)
       ).toFixed(2),
-      expense.remarks || '-'
+      expense.remarks || '-',
             'Actions'
     ];
 
