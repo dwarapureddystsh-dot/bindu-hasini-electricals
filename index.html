@@ -4391,9 +4391,9 @@ $('viewExpensesPDF').addEventListener('click', async function() {
     return;
   }
 
-  const rows = data.map((e, i) => {
-    const total = Number(e.travel_amount || 0) +
+  const total = Number(e.travel_amount || 0) +
       Number(e.lodge_amount || 0) +
+      Number(e.da_amount || 0) +
       Number(e.other_amount || 0);
 
     return `<tr>
@@ -4406,6 +4406,7 @@ $('viewExpensesPDF').addEventListener('click', async function() {
       <td>${e.vehicle_type || ''}</td>
       <td>${Number(e.travel_amount || 0).toFixed(2)}</td>
       <td>${Number(e.lodge_amount || 0).toFixed(2)}</td>
+      <td>${Number(e.da_amount || 0).toFixed(2)}</td>
       <td>${Number(e.other_amount || 0).toFixed(2)}</td>
       <td>${total.toFixed(2)}</td>
       <td>${e.remarks || ''}</td>
@@ -4414,8 +4415,9 @@ $('viewExpensesPDF').addEventListener('click', async function() {
 
   const grandTotal = data.reduce((sum, e) =>
     sum + Number(e.travel_amount || 0) +
-    Number(e.lodge_amount || 0) +
-    Number(e.other_amount || 0), 0);
+Number(e.lodge_amount || 0) +
+Number(e.da_amount || 0) +
+Number(e.other_amount || 0), 0);
 
   const printWindow = window.open('', '_blank');
 
@@ -4445,7 +4447,7 @@ $('viewExpensesPDF').addEventListener('click', async function() {
           <th>Sl.No</th><th>Date</th><th>Customer</th>
           <th>From</th><th>To</th><th>KM</th>
           <th>Vehicle</th><th>Amount</th><th>Lodge</th>
-          <th>Other</th><th>Total</th><th>Remarks</th>
+          <th>DA</th><th>Other</th><th>Total</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
