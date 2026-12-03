@@ -9,6 +9,59 @@ rucut8
 <meta name="theme-color" content="#17365D">
 <style>
 *{box-sizing:border-box}
+  /* BHE SPLASH SCREEN */
+#bheSplash {
+  position: fixed;
+  inset: 0;
+  background: #050505;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.bhe-splash-logo {
+  font-size: 90px;
+  font-weight: 900;
+  letter-spacing: -8px;
+  color: #e50914;
+  text-shadow: 0 0 15px #e50914, 0 0 35px #e50914;
+  animation: bheLogoReveal 2.5s ease-in-out;
+}
+
+#bheSplash h2 {
+  font-size: 16px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+#bheSplash p {
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.bhe-splash-line {
+  width: 100px;
+  height: 3px;
+  background: #e50914;
+  margin-top: 18px;
+  animation: bheLine 2s ease-in-out;
+}
+
+@keyframes bheLogoReveal {
+  0% { opacity: 0; transform: scale(0.4); filter: blur(15px); }
+  60% { opacity: 1; transform: scale(1.15); filter: blur(0); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bheLine {
+  0% { width: 0; }
+  100% { width: 100px; }
+}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
 
 header.bhe-header {
