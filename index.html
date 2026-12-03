@@ -4304,7 +4304,7 @@ showDashboard = async function(user) {
   }
 };
     
-
+let editingExpenseId = null;
 async function loadBusinessExpenses() {
   let query = supabase
     .from('business_expenses')
