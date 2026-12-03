@@ -4306,63 +4306,93 @@ showDashboard = async function(user) {
     
 
 async function loadBusinessExpenses() {
-const { data, error } = await supabase
-.from('business_expenses')
-.select('*')
-.order('expense_date', { ascending: false });
+  let query = supabase
+    .from('business_expenses')
+    .select('*')
+    .order('expense_date', { ascending: false });
 
-const tbody = $('expenseHistoryRows');
-if (!tbody) return;
+  const fromDate = $('expenseHistoryFrom')?.value;
+  const toDate = $('expenseHistoryTo')?.value;
 
-tbody.innerHTML = '';
+  if (fromDate) {
+    query = query.gte('expense_date', fromDate);
+  }
 
-if (error) {
-tbody.innerHTML =
-'<tr><td colspan="13">Expense load failed: ' +
-error.message + '</td></tr>';
-return;
+  if (toDate) {
+    query = query.lte('expense_date', toDate);
+  }
+
+  const { data, error } = await query;
+
+  const tbody = $('expenseHistoryRows');
+  if (!tbody) return;
+
+  tbody.innerHTML = '';
+
+  if (error) {
+    tbody.innerHTML =
+      '<tr><td colspan="13">Expense load failed: ' +
+      error.message + '</td></tr>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    tbody.innerHTML =
+      '<tr><td colspan="13">No expenses found.</td></tr>';
+    return;
+  }
+
+  data.forEach((expense, index) => {
+    const tr = document.createElement('tr');
+
+    const values = [
+      index + 1,
+      expense.expense_date || '-',
+      expense.customer_name || '-',
+      expense.from_location || '-',
+      expense.to_location || '-',
+      expense.kilometres || 0,
+      expense.vehicle_type || '-',
+      '₹' + Number(expense.travel_amount || 0).toFixed(2),
+      '₹' + Number(expense.lodge_amount || 0).toFixed(2),
+      '₹' + Number(expense.da_amount || 0).toFixed(2),
+      '₹' + Number(expense.other_amount || 0).toFixed(2),
+      '₹' + (
+        Number(expense.travel_amount || 0) +
+        Number(expense.lodge_amount || 0) +
+        Number(expense.da_amount || 0) +
+        Number(expense.other_amount || 0)
+      ).toFixed(2),
+      expense.remarks || '-'
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
 }
+  
+$('filterExpenses')?.addEventListener('click', () => {
+  const from = $('expenseHistoryFrom').value;
+  const to = $('expenseHistoryTo').value;
 
-if (!data || data.length === 0) {
-tbody.innerHTML =
-'<tr><td colspan="13">No expenses yet.</td></tr>';
-return;
-}
+  if (from && to && from > to) {
+    alert('From Date should not be after To Date.');
+    return;
+  }
 
-data.forEach((expense, index) => {
-const tr = document.createElement('tr');
-
-const values = [  
-  index + 1,  
-  expense.expense_date || '-',  
-  expense.customer_name || '-',  
-  expense.from_location || '-',  
-  expense.to_location || '-',  
-  expense.kilometres || 0,  
-  expense.vehicle_type || '-',  
-  '₹' + Number(expense.travel_amount || 0).toFixed(2),  
-  '₹' + Number(expense.lodge_amount || 0).toFixed(2),  
-  '₹' + Number(expense.da_amount || 0).toFixed(2),
-  '₹' + Number(expense.other_amount || 0).toFixed(2),  
-  '₹' + (  
-    Number(expense.travel_amount || 0) +  
-    Number(expense.lodge_amount || 0) +  
-    Number(expense.da_amount || 0) +
-    Number(expense.other_amount || 0)  
-  ).toFixed(2),  
-  expense.remarks || '-'  
-];  
-
-values.forEach(value => {  
-  const td = document.createElement('td');  
-  td.textContent = value;  
-  tr.appendChild(td);  
-});  
-
-tbody.appendChild(tr);
-
+  loadBusinessExpenses();
 });
-}
+
+$('resetExpenseFilter')?.addEventListener('click', () => {
+  $('expenseHistoryFrom').value = '';
+  $('expenseHistoryTo').value = '';
+  loadBusinessExpenses();
+});
   
 function calculateTravelExpense() {
   const vehicle = $('expenseVehicle').value;
