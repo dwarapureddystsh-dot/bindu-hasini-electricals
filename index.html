@@ -4296,9 +4296,10 @@ function calculateTravelExpense() {
   const travel = Number(amountInput.value) || 0;
   const lodge = Number($('expenseLodge').value) || 0;
   const other = Number($('expenseOther').value) || 0;
+  const da = Number($('expenseDA').value) || 0;
 
   $('expenseTotal').textContent =
-    (travel + lodge + other).toFixed(2);
+    (travel + lodge + other + da).toFixed(2);
 }
 
 // Automatic calculations
@@ -4307,6 +4308,7 @@ $('expenseVehicle').addEventListener('change', calculateTravelExpense);
 $('expenseAmount').addEventListener('input', calculateTravelExpense);
 $('expenseLodge').addEventListener('input', calculateTravelExpense);
 $('expenseOther').addEventListener('input', calculateTravelExpense);
+  $('expenseDA').addEventListener('input', calculateTravelExpense);
   $('expenseForm').addEventListener('submit', async function(event) {
   event.preventDefault();
 
@@ -4318,14 +4320,15 @@ $('expenseOther').addEventListener('input', calculateTravelExpense);
   const travel = Number($('expenseAmount').value) || 0;
   const lodge = Number($('expenseLodge').value) || 0;
   const other = Number($('expenseOther').value) || 0;
-  const total = travel + lodge + other;
+    const da = Number($('expenseDA').value) || 0;
+  const total = travel + lodge + other + da;
 
   if (vehicle === 'Bike' && km <= 0) {
     message.textContent = 'Please enter Bike kilometres.';
     return;
   }
 
-  if (travel < 0 || lodge < 0 || other < 0) {
+  if (travel < 0 || lodge < 0 || other < 0 || da < 0) {
     message.textContent = 'Amounts cannot be negative.';
     return;
   }
@@ -4346,6 +4349,7 @@ $('expenseOther').addEventListener('input', calculateTravelExpense);
       travel_amount: travel,
       lodge_amount: lodge,
       other_amount: other,
+      da_amount: da,
       remarks: $('expenseDescription').value.trim()
     });
 
@@ -4360,6 +4364,7 @@ $('expenseOther').addEventListener('input', calculateTravelExpense);
 
   $('expenseLodge').value = 0;
   $('expenseOther').value = 0;
+    $('expenseDA').value = 0;
   $('expenseAmount').readOnly = false;
   $('expenseTotal').textContent = '0.00';
   $('expenseDate').value = new Date().toISOString().split('T')[0];
