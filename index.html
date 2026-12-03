@@ -984,12 +984,10 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px}
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-  alert('MODULE TEST');
 const SUPABASE_URL = 'https://oklfzazglwvvobmigkfm.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tCWvgIeoT-BVpLL2sCWYIg_UctH_Egj';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  alert('BHE JavaScript started');
   window.addEventListener('error', function(event) {
   alert('JS ERROR: ' + event.message + ' Line: ' + event.lineno);
 });
