@@ -981,7 +981,11 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px}
 </main>
 
 <footer>BINDU HASINI ELECTRICALS • Vijayawada, Andhra Pradesh</footer>
-
+<script>
+window.addEventListener('error', function(e) {
+  alert('ERROR: ' + e.message + ' LINE: ' + e.lineno);
+});
+</script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL = 'https://oklfzazglwvvobmigkfm.supabase.co';
