@@ -458,6 +458,24 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px}
 <input id="customerPhone" type="tel" placeholder="Mobile Number">
 <input id="customerEmail" type="email" placeholder="Email Address">
 <input id="customerAddress" placeholder="Customer Address">
+  
+<div style="margin:10px 0;">
+  <button type="button" id="getCustomerLocation">
+    📍 Get Current Location
+  </button>
+
+  <button type="button" id="selectCustomerMap">
+    🗺️ Select on Google Maps
+  </button>
+</div>
+
+<input type="hidden" id="customerLatitude">
+<input type="hidden" id="customerLongitude">
+
+<p id="customerLocationStatus"></p>
+
+<div id="customerMapLink"></div>
+  
 <div class="actions">
 <button id="saveCustomer" type="submit">Save Customer</button>
 <button id="cancelEdit" type="button" class="secondary hidden">Cancel Edit</button>
