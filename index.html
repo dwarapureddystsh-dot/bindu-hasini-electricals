@@ -1191,7 +1191,6 @@ if (quotationDateInput) {
 }
 
 
-
 function renderCustomers() {
   const searchInput = $('searchCustomer');
   const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
@@ -1205,7 +1204,7 @@ function renderCustomers() {
 
   if (!filtered.length) {
     $('customerRows').innerHTML =
-      '<tr><td colspan="5">No customers found.</td></tr>';
+      '<tr><td colspan="6">No customers found.</td></tr>';
     return;
   }
 
@@ -1220,36 +1219,37 @@ function renderCustomers() {
 
     const action = document.createElement('td');
 
-    const viewPDF = document.createElement('button');
-    viewPDF.textContent = 'View PDF';
-    viewPDF.addEventListener('click', () => viewCustomerPDF(c));
-
-    const downloadPDF = document.createElement('button');
-    downloadPDF.textContent = 'Download PDF';
-    downloadPDF.addEventListener('click', () => downloadCustomerPDF(c));
-
-    // Google Maps Route Button
-    if (
+    const hasLocation =
       c.latitude !== null && c.latitude !== undefined &&
       c.longitude !== null && c.longitude !== undefined &&
-      c.latitude !== '' && c.longitude !== ''
-    ) {
+      c.latitude !== '' && c.longitude !== '';
+
+    const locationStatus = document.createElement('span');
+    locationStatus.textContent = hasLocation
+      ? '📍 Location Saved'
+      : 'Location Not Saved';
+    action.appendChild(locationStatus);
+
+    if (hasLocation) {
+      const viewLocation = document.createElement('button');
+      viewLocation.textContent = '📍 View Location';
+
+      viewLocation.addEventListener('click', () => {
+        const lat = Number(c.latitude);
+        const lng = Number(c.longitude);
+
+        const mapsUrl =
+          `https://www.google.com/maps?q=${lat},${lng}`;
+
+        window.open(mapsUrl, '_blank');
+      });
+
       const viewRoute = document.createElement('button');
-      viewRoute.textContent = '📍 View Route';
+      viewRoute.textContent = '🧭 Get Route';
 
       viewRoute.addEventListener('click', () => {
         const lat = Number(c.latitude);
         const lng = Number(c.longitude);
-
-        if (
-          !Number.isFinite(lat) ||
-          !Number.isFinite(lng) ||
-          lat < -90 || lat > 90 ||
-          lng < -180 || lng > 180
-        ) {
-          alert('Invalid customer location.');
-          return;
-        }
 
         const mapsUrl =
           `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
@@ -1257,8 +1257,16 @@ function renderCustomers() {
         window.open(mapsUrl, '_blank');
       });
 
-      action.appendChild(viewRoute);
+      action.append(viewLocation, viewRoute);
     }
+
+    const viewPDF = document.createElement('button');
+    viewPDF.textContent = 'View PDF';
+    viewPDF.addEventListener('click', () => viewCustomerPDF(c));
+
+    const downloadPDF = document.createElement('button');
+    downloadPDF.textContent = 'Download PDF';
+    downloadPDF.addEventListener('click', () => downloadCustomerPDF(c));
 
     const edit = document.createElement('button');
     edit.textContent = 'Edit';
@@ -1273,7 +1281,7 @@ function renderCustomers() {
     tr.appendChild(action);
     $('customerRows').appendChild(tr);
   });
-}
+  }
   
 window.downloadCustomersSheet = function() {
   if (!customerData.length) {
