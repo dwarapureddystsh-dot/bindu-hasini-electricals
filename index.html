@@ -1171,7 +1171,7 @@ async function loadCustomers() {
   $('customerRows').innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
   const {data, error} = await supabase
     .from('customers')
-    .select('id,name,phone,email,address')
+    .select('id,name,phone,email,address,latitude,longitude')
     .order('created_at',{ascending:false});
 
   if (error) {
