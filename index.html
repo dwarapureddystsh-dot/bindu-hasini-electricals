@@ -1453,6 +1453,42 @@ function loadQuotationCustomers() {
     select.appendChild(option);
   });
       }
+  $('getCustomerLocation')?.addEventListener('click', function() {
+  const status = $('customerLocationStatus');
+
+  if (!navigator.geolocation) {
+    status.textContent = 'GPS is not supported.';
+    return;
+  }
+
+  status.textContent = 'Getting current location...';
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      $('customerLatitude').value = lat;
+      $('customerLongitude').value = lng;
+
+      const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+      $('customerMapLink').innerHTML =
+        `<a href="${mapsUrl}" target="_blank" rel="noopener">Open in Google Maps</a>`;
+
+      status.textContent = 'Location captured successfully!';
+    },
+    function(error) {
+      status.textContent = 'Location error: ' + error.message;
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
+});
+  
   const customerForm = $('customerForm');
 if (customerForm) customerForm.addEventListener('submit', async event => {
   event.preventDefault();
@@ -1460,12 +1496,17 @@ if (customerForm) customerForm.addEventListener('submit', async event => {
   showMessage('Saving customer...');
 
   const record = {
-    name: $('customerName').value.trim(),
-    phone: $('customerPhone').value.trim() || null,
-    email: $('customerEmail').value.trim() || null,
-    address: $('customerAddress').value.trim() || null
-  };
-
+  name: $('customerName').value.trim(),
+  phone: $('customerPhone').value.trim() || null,
+  email: $('customerEmail').value.trim() || null,
+  address: $('customerAddress').value.trim() || null,
+  latitude: $('customerLatitude').value
+    ? Number($('customerLatitude').value)
+    : null,
+  longitude: $('customerLongitude').value
+    ? Number($('customerLongitude').value)
+    : null
+};
   let result;
   if (editingId) {
     result = await supabase.from('customers').update(record).eq('id',editingId);
@@ -1493,6 +1534,20 @@ function editCustomer(id) {
   $('customerPhone').value = c.phone || '';
   $('customerEmail').value = c.email || '';
   $('customerAddress').value = c.address || '';
+  $('customerLatitude').value = c.latitude || '';
+$('customerLongitude').value = c.longitude || '';
+
+if (c.latitude && c.longitude) {
+  const mapsUrl = `https://www.google.com/maps?q=${c.latitude},${c.longitude}`;
+
+  $('customerMapLink').innerHTML =
+    `<a href="${mapsUrl}" target="_blank" rel="noopener">Open Saved Location in Google Maps</a>`;
+
+  $('customerLocationStatus').textContent = 'Saved location available.';
+} else {
+  $('customerMapLink').innerHTML = '';
+  $('customerLocationStatus').textContent = 'No saved location.';
+}
   $('saveCustomer').textContent = 'Update Customer';
   $('cancelEdit').classList.remove('hidden');
   showMessage('Editing: ' + (c.name || 'Customer'));
