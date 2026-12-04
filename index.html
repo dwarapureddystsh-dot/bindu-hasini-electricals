@@ -1191,9 +1191,10 @@ if (quotationDateInput) {
 }
 
 
+
 function renderCustomers() {
   const searchInput = $('searchCustomer');
-const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
+  const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
   const filtered = customerData.filter(c =>
     (c.name || '').toLowerCase().includes(term) ||
@@ -1227,6 +1228,38 @@ const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
     downloadPDF.textContent = 'Download PDF';
     downloadPDF.addEventListener('click', () => downloadCustomerPDF(c));
 
+    // Google Maps Route Button
+    if (
+      c.latitude !== null && c.latitude !== undefined &&
+      c.longitude !== null && c.longitude !== undefined &&
+      c.latitude !== '' && c.longitude !== ''
+    ) {
+      const viewRoute = document.createElement('button');
+      viewRoute.textContent = '📍 View Route';
+
+      viewRoute.addEventListener('click', () => {
+        const lat = Number(c.latitude);
+        const lng = Number(c.longitude);
+
+        if (
+          !Number.isFinite(lat) ||
+          !Number.isFinite(lng) ||
+          lat < -90 || lat > 90 ||
+          lng < -180 || lng > 180
+        ) {
+          alert('Invalid customer location.');
+          return;
+        }
+
+        const mapsUrl =
+          `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
+
+        window.open(mapsUrl, '_blank');
+      });
+
+      action.appendChild(viewRoute);
+    }
+
     const edit = document.createElement('button');
     edit.textContent = 'Edit';
     edit.addEventListener('click', () => editCustomer(c.id));
@@ -1241,6 +1274,7 @@ const term = searchInput ? searchInput.value.trim().toLowerCase() : '';
     $('customerRows').appendChild(tr);
   });
 }
+  
 window.downloadCustomersSheet = function() {
   if (!customerData.length) {
     alert('No customers available.');
