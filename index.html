@@ -1501,6 +1501,45 @@ function loadQuotationCustomers() {
   );
 });
   
+$('saveCustomerMapPin')?.addEventListener('click', function() {
+  const url = $('customerMapUrl').value.trim();
+  const status = $('mapPinStatus');
+
+  if (!url) {
+    status.textContent = 'Please paste a Google Maps link.';
+    return;
+  }
+
+  let match =
+    url.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/) ||
+    url.match(/[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) ||
+    url.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+
+  if (!match) {
+    status.textContent =
+      'Coordinates not found. Please use a full Google Maps URL containing the pin coordinates.';
+    return;
+  }
+
+  const lat = Number(match[1]);
+  const lng = Number(match[2]);
+
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    status.textContent = 'Invalid map coordinates.';
+    return;
+  }
+
+  $('customerLatitude').value = lat;
+  $('customerLongitude').value = lng;
+
+  const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+  $('customerMapLink').innerHTML =
+    `<a href="${mapsUrl}" target="_blank" rel="noopener">Open Selected Pin in Google Maps</a>`;
+
+  status.textContent = 'Map pin selected! Save the customer to store this location.';
+});
+  
   const customerForm = $('customerForm');
 if (customerForm) customerForm.addEventListener('submit', async event => {
   event.preventDefault();
