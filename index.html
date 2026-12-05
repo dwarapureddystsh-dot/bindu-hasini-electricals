@@ -644,7 +644,35 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px}
     padding: 14px;
   }
 }
-  
+  /* BHE LETTER-BY-LETTER NAME ANIMATION */
+
+.bhe-animated-name h1,
+.bhe-animated-name h2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 3px;
+  width: auto !important;
+  overflow: visible;
+}
+
+.bhe-animated-name span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: bheLetterPop 0.45s ease forwards;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+
+@keyframes bheLetterPop {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: drop-shadow(0 0 7px #e5b94b);
+  }
+}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
