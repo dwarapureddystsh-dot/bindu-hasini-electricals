@@ -472,134 +472,226 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px}
   <button type="button" data-module="expensesModule">💰 Expenses</button>
   <button type="button" data-module="reportsModule">📈 Reports</button>
   </div>
-  <div id="dashboardHome">
-<section class="panel">
-  <h3>Monthly Business Summary</h3>
+  
+<div id="dashboardHome">
 
-  <p>Total Sales: ₹<strong id="monthlySales">0.00</strong></p>
-  <p>Payments Received: ₹<strong id="monthlyPayments">0.00</strong></p>
-  <p>Total Purchases: ₹<strong id="monthlyPurchases">0.00</strong></p>
-  <p>Total Expenses: ₹<strong id="monthlyExpenses">0.00</strong></p>
-  <h3>Monthly Profit / Loss: ₹<strong id="monthlyProfit">0.00</strong></h3>
+  <!-- DASHBOARD HEADER -->
+  <div class="bhe-dashboard-heading">
+    <div>
+      <h2>Business Dashboard</h2>
+      <p>Welcome to BINDU HASINI ELECTRICALS ERP</p>
+    </div>
+  </div>
 
-  <p id="monthlySummaryMessage"></p>
-  <div id="monthlyBusinessChart"></div>
-</section>
+  <!-- BUSINESS OVERVIEW -->
+  <h3 class="bhe-dashboard-section-title">Business Overview</h3>
 
-<section class="panel">
-  <h3>Customer Outstanding Report</h3>
+  <div class="bhe-kpi-grid">
 
-  <p>Total Outstanding: ₹
-    <strong id="totalCustomerOutstanding">0.00</strong>
-  </p>
+    <div class="bhe-kpi-card">
+      <div class="bhe-kpi-icon">👥</div>
+      <span>Total Customers</span>
+      <strong id="customerCount">0</strong>
+      <small>Registered customers</small>
+    </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Customer</th>
-        <th>Invoice Amount</th>
-        <th>Paid</th>
-        <th>Pending</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody id="customerOutstandingRows">
-      <tr>
-        <td colspan="5">Loading...</td>
-      </tr>
-    </tbody>
-  </table>
+    <div class="bhe-kpi-card">
+      <div class="bhe-kpi-icon">📩</div>
+      <span>Total Enquiries</span>
+      <strong id="enquiryCount">--</strong>
+      <small>Customer enquiries</small>
+    </div>
 
-  <p id="customerOutstandingMessage"></p>
-</section>
+    <div class="bhe-kpi-card">
+      <div class="bhe-kpi-icon">🛠️</div>
+      <span>Service Jobs</span>
+      <strong id="jobCount">--</strong>
+      <small>Service records</small>
+    </div>
 
-<section class="panel">
-  <h3>Supplier Outstanding Report</h3>
+    <div class="bhe-kpi-card">
+      <div class="bhe-kpi-icon">📦</div>
+      <span>Inventory Items</span>
+      <strong id="inventoryCount">--</strong>
+      <small>Available items</small>
+    </div>
 
-  <p>Total Supplier Outstanding: ₹
-    <strong id="totalSupplierOutstanding">0.00</strong>
-  </p>
+    <div class="bhe-kpi-card">
+      <div class="bhe-kpi-icon">📊</div>
+      <span>Total Stock Quantity</span>
+      <strong id="totalStockCount">0</strong>
+      <small>Current stock</small>
+    </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Supplier</th>
-        <th>Purchase Amount</th>
-        <th>Paid</th>
-        <th>Pending</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody id="supplierOutstandingRows">
-      <tr>
-        <td colspan="5">Loading...</td>
-      </tr>
-    </tbody>
-  </table>
+    <div class="bhe-kpi-card">
+      <div class="bhe-kpi-icon">⚠️</div>
+      <span>Low Stock Items</span>
+      <strong id="lowStockCount">0</strong>
+      <small>Stock attention required</small>
+    </div>
 
-  <p id="supplierOutstandingMessage"></p>
-</section>
+  </div>
 
-<section class="panel">
-  <h3>Supplier Payment Management</h3>
+  <!-- MONTHLY BUSINESS SUMMARY -->
+  <section class="bhe-dashboard-highlight">
+    <h3>Monthly Business Summary</h3>
 
-  <form id="supplierPaymentForm">
-    <label>Select Supplier</label>
-    <select id="supplierPaymentSupplier" required>
-      <option value="">Select Supplier</option>
-    </select>
+    <div class="bhe-kpi-grid">
 
-    <label>Payment Amount</label>
-    <input type="number" id="supplierPaymentAmount"
-      min="1" step="0.01" required>
+      <div>
+        <span>Total Sales</span>
+        <h3>₹<strong id="monthlySales">0.00</strong></h3>
+      </div>
 
-    <label>Payment Method</label>
-    <select id="supplierPaymentMethod" required>
-      <option value="Cash">Cash</option>
-      <option value="UPI">UPI</option>
-      <option value="Bank">Bank</option>
-    </select>
+      <div>
+        <span>Payments Received</span>
+        <h3>₹<strong id="monthlyPayments">0.00</strong></h3>
+      </div>
 
-    <label>Notes</label>
-    <input type="text" id="supplierPaymentNotes"
-      placeholder="Optional notes">
+      <div>
+        <span>Total Purchases</span>
+        <h3>₹<strong id="monthlyPurchases">0.00</strong></h3>
+      </div>
 
-    <button type="submit">Save Supplier Payment</button>
-  </form>
+      <div>
+        <span>Total Expenses</span>
+        <h3>₹<strong id="monthlyExpenses">0.00</strong></h3>
+      </div>
 
-  <p id="supplierPaymentMessage"></p>
+    </div>
 
-  <h3>Supplier Payment History</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Supplier</th>
-        <th>Amount</th>
-        <th>Date</th>
-        <th>Method</th>
-      </tr>
-    </thead>
-    <tbody id="supplierPaymentHistoryRows"></tbody>
-  </table>
-</section>
-<div class="grid">
-<div class="card"><span>Total Customers</span><strong id="customerCount">0</strong></div>
-<div class="card"><span>Total Enquiries</span><strong id="enquiryCount">--</strong></div>
-<div class="card"><span>Service Jobs</span><strong id="jobCount">--</strong></div>
-<div class="card"><span>Inventory Items</span><strong id="inventoryCount">--</strong></div>
+    <div>
+      <h3>Monthly Profit / Loss</h3>
+      <h2>₹<strong id="monthlyProfit">0.00</strong></h2>
+      <p id="monthlySummaryMessage"></p>
+    </div>
+
+    <div id="monthlyBusinessChart"></div>
+  </section>
+
+  <!-- CUSTOMER OUTSTANDING -->
+  <section class="bhe-dashboard-panel">
+    <h3>Customer Outstanding Report</h3>
+
+    <p>Total Outstanding: ₹
+      <strong id="totalCustomerOutstanding">0.00</strong>
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Invoice Amount</th>
+            <th>Paid</th>
+            <th>Pending</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="customerOutstandingRows">
+          <tr>
+            <td colspan="5">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p id="customerOutstandingMessage"></p>
+  </section>
+
+  <!-- SUPPLIER OUTSTANDING -->
+  <section class="bhe-dashboard-panel">
+    <h3>Supplier Outstanding Report</h3>
+
+    <p>Total Supplier Outstanding: ₹
+      <strong id="totalSupplierOutstanding">0.00</strong>
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Supplier</th>
+            <th>Purchase Amount</th>
+            <th>Paid</th>
+            <th>Pending</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="supplierOutstandingRows">
+          <tr>
+            <td colspan="5">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p id="supplierOutstandingMessage"></p>
+  </section>
+
+  <!-- SUPPLIER PAYMENT MANAGEMENT -->
+  <section class="bhe-dashboard-panel">
+    <h3>Supplier Payment Management</h3>
+
+    <form id="supplierPaymentForm">
+
+      <label>Select Supplier</label>
+      <select id="supplierPaymentSupplier" required>
+        <option value="">Select Supplier</option>
+      </select>
+
+      <label>Payment Amount</label>
+      <input
+        type="number"
+        id="supplierPaymentAmount"
+        min="1"
+        step="0.01"
+        required
+      >
+
+      <label>Payment Method</label>
+      <select id="supplierPaymentMethod" required>
+        <option value="Cash">Cash</option>
+        <option value="UPI">UPI</option>
+        <option value="Bank">Bank</option>
+      </select>
+
+      <label>Notes</label>
+      <input
+        type="text"
+        id="supplierPaymentNotes"
+        placeholder="Optional notes"
+      >
+
+      <button type="submit">Save Supplier Payment</button>
+
+    </form>
+
+    <p id="supplierPaymentMessage"></p>
+
+    <h3>Supplier Payment History</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Supplier</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Method</th>
+          </tr>
+        </thead>
+
+        <tbody id="supplierPaymentHistoryRows"></tbody>
+      </table>
+    </div>
+
+  </section>
+
 </div>
-  <div class="grid">
-  <div class="card">
-    <span>Total Stock Quantity</span>
-    <strong id="totalStockCount">0</strong>
-  </div>
-  <div class="card">
-    <span>Low Stock Items</span>
-    <strong id="lowStockCount">0</strong>
-  </div>
-  </div>
-
-  </div>
+  
   
 <div id="customersModule">
 <section class="panel">
