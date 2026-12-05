@@ -50,18 +50,98 @@ lrucut8
   background: #e50914;
   margin-top: 18px;
   animation: bheLine 2s ease-in-out;
+
+/* ===== BHE PREMIUM ANIMATED SPLASH ===== */
+
+#bheSplash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #243447 0%, #101820 55%, #050505 100%);
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  animation: bheBackgroundReveal 1.5s ease both;
+}
+
+.bhe-splash-logo {
+  font-size: 90px;
+  font-weight: 900;
+  letter-spacing: -8px;
+  color: #e2b85b;
+  text-shadow: 0 0 15px #d6a849, 0 0 35px #d6a849;
+  animation: bheLogoReveal 1.8s ease both;
+}
+
+#bheSplash h2 {
+  font-size: 21px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+  color: #f5d58a;
+  animation: bheTitleReveal 1.5s ease 0.8s both;
+}
+
+#bheSplash p {
+  color: #e2e8f0;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  animation: bheDescriptionReveal 1.5s ease 1.3s both;
+}
+
+.bhe-splash-line {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #e2b85b, transparent);
+  margin-top: 18px;
+  animation: bheLine 1.5s ease 1.5s both;
+}
+
+@keyframes bheBackgroundReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes bheLogoReveal {
-  0% { opacity: 0; transform: scale(0.4); filter: blur(15px); }
-  60% { opacity: 1; transform: scale(1.15); filter: blur(0); }
-  100% { transform: scale(1); }
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+    filter: blur(15px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bheTitleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bheDescriptionReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes bheLine {
-  0% { width: 0; }
-  100% { width: 100px; }
+  from { width: 0; opacity: 0; }
+  to { width: 120px; opacity: 1; }
 }
+  
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
 
 header.bhe-header {
