@@ -1,4 +1,4 @@
-lrucut8
+plrucut8
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,6 +62,226 @@ lrucut8
 @keyframes bheLine {
   0% { width: 0; }
   100% { width: 100px; }
+}
+  
+/* ===== BHE ELECTRICAL CONTROL PANEL SPLASH ===== */
+
+#bheSplash {
+  background: radial-gradient(circle, #263747 0%, #080d13 75%);
+  padding: 25px 15px;
+  overflow-y: auto;
+}
+
+.bhe-panel-scene {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.bhe-control-panel {
+  background: linear-gradient(145deg, #34424e, #151e27);
+  border: 5px solid #687783;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 15px 40px #000, inset 0 0 15px #000;
+  animation: bhePanelReveal 1.2s ease-out both;
+}
+
+.bhe-panel-top,
+.bhe-panel-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #cbd5df;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding: 8px 0;
+}
+
+.bhe-panel-status {
+  color: #55ff9b;
+  font-weight: bold;
+}
+
+.bhe-panel-nameplate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: linear-gradient(135deg, #d6d0b7, #8f8a78);
+  border: 3px solid #f0e8ca;
+  border-radius: 5px;
+  padding: 15px 8px;
+  margin: 12px 0 20px;
+  box-shadow: 0 4px 12px #000;
+}
+
+.bhe-nameplate-logo {
+  color: #b30c18;
+  font-size: 40px;
+  font-weight: 900;
+  border-right: 2px solid #555;
+  padding-right: 12px;
+}
+
+.bhe-panel-nameplate h1 {
+  color: #151515;
+  font-size: 19px;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.bhe-panel-nameplate h2 {
+  color: #a20c17;
+  font-size: 16px;
+  margin: 3px 0 0;
+  letter-spacing: 5px;
+}
+
+.bhe-panel-display {
+  background: #101820;
+  border: 2px solid #89949b;
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.bhe-display-heading {
+  color: #aebdca;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.bhe-indicator-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ddd;
+  font-size: 8px;
+  margin-bottom: 12px;
+}
+
+.bhe-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: bheLightPulse 1.5s infinite alternate;
+}
+
+.bhe-indicator.green {
+  background: #35ff76;
+  box-shadow: 0 0 12px #35ff76;
+}
+
+.bhe-indicator.red {
+  background: #ff3333;
+  box-shadow: 0 0 12px #ff3333;
+}
+
+.bhe-indicator.yellow {
+  background: #ffe04a;
+  box-shadow: 0 0 12px #ffe04a;
+}
+
+.bhe-display-screen {
+  background: #102d26;
+  color: #66ffb0;
+  text-align: center;
+  padding: 13px 5px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border: 1px solid #397b5d;
+}
+
+.bhe-display-screen span {
+  display: block;
+  font-size: 9px;
+  margin-top: 6px;
+}
+
+.bhe-panel-switches {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+.bhe-switch {
+  text-align: center;
+  color: #ddd;
+  font-size: 9px;
+}
+
+.bhe-switch-light {
+  display: block;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #35d978;
+  border: 3px solid #87939b;
+  box-shadow: 0 0 12px #35d978;
+  margin: 0 auto 7px;
+}
+
+.bhe-switch-light.red-light {
+  background: #e63939;
+  box-shadow: 0 0 10px #e63939;
+}
+
+.bhe-switch-light.yellow-light {
+  background: #f6d44a;
+  box-shadow: 0 0 10px #f6d44a;
+}
+
+.bhe-panel-bottom {
+  justify-content: center;
+  border-top: 1px solid #687783;
+  text-align: center;
+}
+
+.bhe-splash-content {
+  max-width: 430px;
+  margin: 22px auto 0;
+  text-align: center;
+  color: white;
+  animation: bheTitleReveal 1.5s ease-out both;
+}
+
+.bhe-splash-content h2 {
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.bhe-splash-content p {
+  color: #c5ced6;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.bhe-splash-content span {
+  display: block;
+  color: #ff555d;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+@keyframes bhePanelReveal {
+  from { opacity: 0; transform: translateY(25px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bheTitleReveal {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bheLightPulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
 }
   
   
